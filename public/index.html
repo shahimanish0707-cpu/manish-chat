@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manish Chat</title>
+<style>
+body{font-family:Arial;background:#111;color:#fff;margin:0;padding:10px}
+h2{text-align:center;color:#25D366}
+#chat{height:70vh;overflow-y:auto;background:#222;padding:10px;border-radius:10px}
+.msg{background:#333;padding:8px;margin:5px;border-radius:8px}
+.me{background:#075E54;text-align:right}
+input{width:70%;padding:12px;border-radius:20px;border:none}
+button{padding:12px 18px;border-radius:20px;border:none;background:#25D366;color:#fff}
+</style>
+</head>
+<body>
+<h2>MANISH CHAT 🔥</h2>
+<input id="name" placeholder="Apna Naam Likho">
+<div id="chat"></div>
+<br>
+<input id="msg" placeholder="Message likho...">
+<button onclick="send()">Send</button>
+<script src="/socket.io/socket.io.js"></script>
+<script>
+const socket = io();
+function send(){
+  let n = document.getElementById('name').value || 'User';
+  let m = document.getElementById('msg').value;
+  if(!m) return;
+  socket.emit('chat', {name:n, msg:m});
+  document.getElementById('msg').value='';
+}
+socket.on('chat', (d)=>{
+  let div = document.createElement('div');
+  div.className='msg';
+  div.innerText = d.name + ': ' + d.msg;
+  document.getElementById('chat').appendChild(div);
+});
+</script>
+</body>
+</html>
